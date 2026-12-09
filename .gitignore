@@ -1,0 +1,4 @@
+*.wav
+*.pcap
+*.bak
+__pycache__/
