@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><title>Login</title></head><body style="font-family:Arial">
+<h2>AI VoIP Contact Center: Login</h2>
+{% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+<form method="POST">
+Username: <input name="username" required><br><br>
+Password: <input name="password" type="password" required><br><br>
+<button type="submit">Login</button>
+</form>
+<p>Demo: admin / admin123 | agent / agent123</p>
+</body></html>

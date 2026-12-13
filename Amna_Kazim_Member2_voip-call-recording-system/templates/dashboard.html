@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><title>Dashboard</title></head><body style="font-family:Arial;margin:20px">
+<h2>Call Dashboard: welcome {{ session.get('user') }}</h2>
+<a href="{{ url_for('logout') }}">Logout</a>
+<p><b>Total calls:</b> {{ stats.total or 0 }} |
+<b>Handled by AI:</b> {{ stats.ai or 0 }} |
+<b>Transferred to agent:</b> {{ stats.transferred or 0 }} |
+<b>Average duration (s):</b> {{ stats.avg_dur or 0 }}</p>
+<table border="1" cellpadding="5" style="border-collapse:collapse;font-size:14px">
+<tr><th>ID</th><th>Time</th><th>Caller</th><th>Callee</th><th>Type</th><th>Duration (s)</th>
+<th>Status</th><th>Transcript</th><th>Summary</th><th>Audio and actions</th></tr>
+{% for c in calls %}
+<tr><td>{{ c['id'] }}</td><td>{{ c['call_time'] }}</td><td>{{ c['caller'] }}</td><td>{{ c['callee'] }}</td>
+<td>{{ c['call_type'] }}</td><td>{{ c['duration'] }}</td><td>{{ c['status'] }}</td>
+<td>{{ c['transcript'] }}</td><td>{{ c['summary'] }}</td>
+<td><audio controls preload="none" src="{{ url_for('play', filename=c['filename']) }}"></audio><br>
+<a href="{{ url_for('download', filename=c['filename']) }}">Download</a> |
+<a href="{{ url_for('speak', call_id=c['id']) }}">Listen to summary</a>
+{% if role == 'admin' %}
+<form method="POST" action="{{ url_for('delete', call_id=c['id']) }}" style="display:inline">
+<button type="submit">Delete</button></form>
+{% endif %}</td></tr>
+{% endfor %}
+</table></body></html>
