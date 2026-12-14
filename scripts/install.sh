@@ -12,7 +12,7 @@ REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
 echo "[1/5] Installing Asterisk..."
 apt update
-apt install -y asterisk
+command -v asterisk >/dev/null || apt install -y asterisk
 systemctl enable --now asterisk
 
 echo "[2/5] Backing up and deploying configs..."
